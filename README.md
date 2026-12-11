@@ -22,7 +22,7 @@ python -m pip install -r requirements.txt
 
 ```console
 python main.py train
-python main.py predict 0,0,0,...,0
+python main.py predict "$(python -c "print(','.join(['0'] * 64))")"
 ```
 
 Provide exactly 64 comma-separated values from the 8x8 digit image; values are in the dataset's 0..16 range.
@@ -34,8 +34,10 @@ The app compares an RBF SVM and a 3-neighbor classifier using the same stratifie
 ## Project structure
 
 ```text
-main.py
-tests/
+23-digit-recognizer/
+├── main.py
+└── tests/
+    └── test_digits.py
 ```
 
 ## Running the tests
